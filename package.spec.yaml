@@ -1,0 +1,28 @@
+# Vim Package Specification
+# Define your package's metadata, commands, mappings, and features here.
+
+name: patch-patcher
+version: 0.1.0
+description: |
+  A Vim package to generate a unified diff (patch) between the current buffer and the file on disk.
+  Use case: When you are viewing files in someone else's directory and want to suggest changes, you can edit the file in Vim and use this package to create a patch. The patch can be sent to the file owner, who can apply it to their file, making the change process clear and simple.
+author: Your Name
+
+commands:
+  - name: PatchPatcherCreate
+    description: Generate a patch (unified diff) between the current buffer and the file on disk, and write it to a file or show it in a new buffer.
+    action: |
+      # Implementation will diff the buffer vs the file on disk and output a patch
+
+mappings:
+  - mode: normal
+    keys: <leader>pp
+    action: PatchPatcherCreate
+    description: Create a patch for the current buffer vs the file on disk
+
+settings:
+  - name: patch_output
+    default: buffer
+    description: Where to show the patch (buffer or file)
+
+# Additional sections can be added for functions, autocmds, etc.
