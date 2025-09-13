@@ -13,6 +13,11 @@ if !exists('g:patch_patcher_output')
   let g:patch_patcher_output = 'buffer'
 endif
 
+" User setting: patch command for heredoc output
+if !exists('g:patch_patcher_command')
+  let g:patch_patcher_command = 'patch -b -V t'
+endif
+
 function! s:PatchPatcherCreate()
   let l:tmpfile = tempname()
   let l:origfile = expand('%:p')
@@ -32,7 +37,7 @@ function! s:PatchPatcherCreate()
     return
   endif
   let l:heredoc = []
-  call add(l:heredoc, 'patch << PATCH')
+  call add(l:heredoc, g:patch_patcher_command . ' << PATCH')
   call extend(l:heredoc, split(l:patch, "\n"))
   call add(l:heredoc, 'PATCH')
   if g:patch_patcher_output ==# 'file'

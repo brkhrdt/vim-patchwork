@@ -31,5 +31,8 @@ settings:
   - name: patch_output
     default: buffer
     description: Where to show the patch (buffer or file)
+  - name: patch_command
+    default: patch -b -V t
+    description: The shell command to use for applying the patch. Used in the heredoc output example.
 
 # Additional sections can be added for functions, autocmds, etc.
