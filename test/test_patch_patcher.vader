@@ -1,26 +1,14 @@
-" Vader test file for patch-patcher.vim
-
-Exec 'set rtp^=..'
-
-BeforeEach
-  new
-  setlocal buftype=
-End
-
-AfterEach
-  bwipeout!
-End
-
-Context 'Patch generation'
-  It 'creates a patch buffer when buffer is modified'
-    edit testfile.txt
-    call setline(1, ['original line', 'another line'])
-    write
-    call setline(1, ['changed line', 'another line'])
-    PatchPatcherCreate
-    let l:bufname = bufname('%')
-    AssertEqual l:bufname, 'patch-patcher.diff'
-    let l:patch = getline(1, '$')
-    AssertTrue len(filter(copy(l:patch), 'v:val =~ "^-"')) > 0
-  End
-End
+Given:
+  original line
+  another line
+Execute (write to file):
+  silent write! test/testfile.txt
+  silent edit! test/testfile.txt
+Execute (modify buffer):
+  call setline(1, ['changed line', 'another line'])
+Execute (run PatchPatcherCreate):
+  PatchPatcherCreate
+Then (assert patch buffer and content):
+  AssertEqual bufname('test/testfile.txt'), 'patch-patcher.diff'
+  let l:patch = getline(1, '$')
+  AssertTrue len(filter(copy(l:patch), 'v:val =~ "^-"')) > 0
