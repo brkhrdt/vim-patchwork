@@ -1,14 +1,12 @@
 Given:
   original line
   another line
-Execute (write to file):
+Execute (write, reload, modify, patch):
   silent write! test/testfile.txt
   silent edit! test/testfile.txt
-Execute (modify buffer):
   call setline(1, ['changed line', 'another line'])
-Execute (run PatchPatcherCreate):
   PatchPatcherCreate
 Then (assert patch buffer and content):
-  AssertEqual bufname('test/testfile.txt'), 'patch-patcher.diff'
-  let l:patch = getline(1, '$')
-  AssertTrue len(filter(copy(l:patch), 'v:val =~ "^-"')) > 0
+  AssertEqual bufname('%'), 'patch-patcher.diff'
+  let patch = getline(1, '$')
+  Assert len(filter(copy(patch), 'v:val =~ "^-"')) > 0
