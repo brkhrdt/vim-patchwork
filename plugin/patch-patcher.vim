@@ -31,15 +31,19 @@ function! s:PatchPatcherCreate()
     echoerr 'patch-patcher: Failed to generate patch.'
     return
   endif
+  let l:heredoc = []
+  call add(l:heredoc, 'patch << PATCH')
+  call extend(l:heredoc, split(l:patch, "\n"))
+  call add(l:heredoc, 'PATCH')
   if g:patch_patcher_output ==# 'file'
     let l:patchfile = l:origfile . '.patch'
-    call writefile(split(l:patch, "\n"), l:patchfile)
+    call writefile(l:heredoc, l:patchfile)
     echom 'Patch written to ' . l:patchfile
   else
-    " Show patch in a new buffer
+    " Show patch in a new buffer, ready to copy-paste
     new
     setlocal buftype=nofile bufhidden=wipe noswapfile
-    call setline(1, split(l:patch, "\n"))
+    call setline(1, l:heredoc)
     setlocal nomodifiable
     file patch-patcher.diff
   endif

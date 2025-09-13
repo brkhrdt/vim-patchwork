@@ -14,6 +14,10 @@ commands:
     constraints:
       - The diff header must show the original file path for both the old and new file, not the temporary file path.
       - Use the diff command's --label option to set both headers to the original file path.
+      - The output patch should be copy-pasteable and runnable in the terminal using:
+        patch << PATCH
+        <patch contents>
+        PATCH
     action: |
       # Implementation will diff the buffer vs the file on disk and output a patch
 
