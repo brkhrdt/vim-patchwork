@@ -22,8 +22,9 @@ function! s:PatchPatcherCreate()
   endif
   " Write current buffer to a temp file
   execute 'silent! write! ++enc=utf-8 ' . fnameescape(l:tmpfile)
-  " Run diff
-  let l:cmd = 'diff -u -- ' . shellescape(l:origfile) . ' ' . shellescape(l:tmpfile)
+  " Run diff with custom labels so both headers show the original file path
+  let l:label = l:origfile
+  let l:cmd = 'diff -u --label ' . shellescape(l:label) . ' --label ' . shellescape(l:label) . ' ' . shellescape(l:origfile) . ' ' . shellescape(l:tmpfile)
   let l:patch = system(l:cmd)
   call delete(l:tmpfile)
   if v:shell_error != 0 && empty(l:patch)
