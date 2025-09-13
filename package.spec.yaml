@@ -35,4 +35,8 @@ settings:
     default: patch -b -V t
     description: The shell command to use for applying the patch. Used in the heredoc output example.
 
+  - name: patch_diff_command
+    default: diff -u
+    description: The shell command to use for generating the diff. The --label options are always added by the plugin.
+
 # Additional sections can be added for functions, autocmds, etc.
