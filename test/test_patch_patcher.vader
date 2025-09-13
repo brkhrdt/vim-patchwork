@@ -9,4 +9,6 @@ Execute (write, reload, modify, patch):
 Then (assert patch buffer and content):
   AssertEqual bufname('%'), 'patch-patcher.diff'
   let patch = getline(1, '$')
-  Assert len(filter(copy(patch), 'v:val =~ "^-"')) > 0
+  " Log patch
+  Assert len(filter(copy(patch), 'v:val =~ "^-original line"')) == 1
+  Assert len(filter(copy(patch), 'v:val =~ "^+changed line"')) == 1
