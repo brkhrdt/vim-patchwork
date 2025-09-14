@@ -10,21 +10,29 @@ endif
 let g:loaded_patch_patcher = 1
 
 " User setting: where to output the patch (buffer or file)
-if !exists('g:patch_patcher_output')
+let g:loaded_patchwork = 1
   let g:patch_patcher_output = 'buffer'
-endif
 
 " User setting: patch command for heredoc output
+if !exists('g:patchwork_output')
+  let g:patchwork_output = 'buffer'
+endif
 if !exists('g:patch_patcher_command')
   let g:patch_patcher_command = 'patch -b -V t'
 endif
 
+if !exists('g:patchwork_command')
+  let g:patchwork_command = 'patch -b -V t'
+endif
 " User setting: diff command for generating the patch (without --label)
 if !exists('g:patch_patcher_diff_command')
   let g:patch_patcher_diff_command = 'diff -u'
 endif
+if !exists('g:patchwork_diff_command')
+  let g:patchwork_diff_command = 'diff -u'
+endif
 
-function! s:PatchPatcherCreate()
+function! s:PatchworkCreate()
   let l:tmpfile = tempname()
   let l:origfile = expand('%:p')
   if !filereadable(l:origfile)
@@ -35,7 +43,7 @@ function! s:PatchPatcherCreate()
   execute 'silent! write! ++enc=utf-8 ' . fnameescape(l:tmpfile)
   " Run diff with custom labels so both headers show the original file path, --label is always included
   let l:label = l:origfile
-  let l:cmd = g:patch_patcher_diff_command . ' --label ' . shellescape(l:label) . ' --label ' . shellescape(l:label) . ' ' . shellescape(l:origfile) . ' ' . shellescape(l:tmpfile)
+  let l:cmd = g:patchwork_diff_command . ' --label ' . shellescape(l:label) . ' --label ' . shellescape(l:label) . ' ' . shellescape(l:origfile) . ' ' . shellescape(l:tmpfile)
   let l:patch = system(l:cmd)
   call delete(l:tmpfile)
   if v:shell_error != 0 && empty(l:patch)
@@ -43,10 +51,10 @@ function! s:PatchPatcherCreate()
     return
   endif
   let l:heredoc = []
-  call add(l:heredoc, g:patch_patcher_command . ' << PATCH')
+  call add(l:heredoc, g:patchwork_command . ' << PATCH')
   call extend(l:heredoc, split(l:patch, "\n"))
   call add(l:heredoc, 'PATCH')
-  if g:patch_patcher_output ==# 'file'
+  if g:patchwork_output ==# 'file'
     let l:patchfile = l:origfile . '.patch'
     call writefile(l:heredoc, l:patchfile)
     echom 'Patch written to ' . l:patchfile
@@ -56,12 +64,12 @@ function! s:PatchPatcherCreate()
     setlocal buftype=nofile bufhidden=wipe noswapfile
     call setline(1, l:heredoc)
     setlocal nomodifiable
-    file patch-patcher.diff
+    file patchwork.diff
   endif
 endfunction
 
-command! PatchPatcherCreate call <SID>PatchPatcherCreate()
+command! PatchworkCreate call <SID>PatchworkCreate()
 
-nnoremap <silent> <leader>pp :PatchPatcherCreate<CR>
+nnoremap <silent> <leader>pw :PatchworkCreate<CR>
 
 " End of patch-patcher.vim

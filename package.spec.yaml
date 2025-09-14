@@ -9,7 +9,7 @@ description: |
 author: Your Name
 
 commands:
-  - name: PatchPatcherCreate
+  - name: PatchworkCreate
     description: Generate a patch (unified diff) between the current buffer and the file on disk, and write it to a file or show it in a new buffer.
     constraints:
       - The diff header must show the original file path for both the old and new file, not the temporary file path.
@@ -24,7 +24,7 @@ commands:
 mappings:
   - mode: normal
     keys: <leader>pp
-    action: PatchPatcherCreate
+  action: PatchworkCreate
     description: Create a patch for the current buffer vs the file on disk
 
 settings:
